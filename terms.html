@@ -55,9 +55,16 @@
             戸籍を読むときに知っておきたい言葉を、できるだけやさしく説明します。
         </p>
     </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <div class="max-w-xl mx-auto mb-10">
+        <label class="sr-only" for="termSearch">用語を検索</label>
+        <input id="termSearch" type="search" placeholder="用語・読み方で検索（例：てんせき）"
+               class="w-full px-5 py-4 rounded-2xl border border-slate-300 bg-white shadow-sm focus:outline-none focus:border-brand-500">
+        <p id="termCount" class="text-center text-xs text-slate-500 mt-3"></p>
+    </div>
+    <div id="termGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- 筆頭者 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brand-500 transition-all">
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brand-500 transition-all">
             <div class="text-brand-600 font-black text-lg mb-2">
                 筆頭者（ひっとうしゃ）
             </div>
@@ -69,7 +76,7 @@
             </p>
         </div>
         <!-- 隠居 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-500 transition-all">
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-500 transition-all">
             <div class="text-amber-600 font-black text-lg mb-2">
                 隠居（いんきょ）
             </div>
@@ -81,7 +88,7 @@
             </p>
         </div>
         <!-- 後見人 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-rose-500 transition-all">
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-rose-500 transition-all">
             <div class="text-rose-600 font-black text-lg mb-2">
                 後見人（こうけんにん）
             </div>
@@ -93,7 +100,7 @@
             </p>
         </div>
         <!-- 附票 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-500 transition-all">
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-500 transition-all">
             <div class="text-blue-600 font-black text-lg mb-2">
                 戸籍の附票（ふひょう）
             </div>
@@ -104,7 +111,109 @@
                 その戸籍に記録されている住所の履歴を確認できます。
             </p>
         </div>
+
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-500 transition-all" data-search="家督相続 かとくそうぞく 家の跡継ぎへの交代 昔の制度で、戸主の地位や家の財産を跡継ぎが引き継ぐことです。">
+            <div class="text-amber-600 font-black text-lg mb-2">家督相続（かとくそうぞく）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 家の跡継ぎへの交代</div>
+            <p class="text-xs text-slate-500">昔の制度で、戸主の地位や家の財産を跡継ぎが引き継ぐことです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-500 transition-all" data-search="戸主 こしゅ 昔の家の代表者 旧制度で家族をまとめる代表者。今の筆頭者に近い存在です。">
+            <div class="text-amber-600 font-black text-lg mb-2">戸主（こしゅ）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 昔の家の代表者</div>
+            <p class="text-xs text-slate-500">旧制度で家族をまとめる代表者。今の筆頭者に近い存在です。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-500 transition-all" data-search="転籍 てんせき 本籍地の引っ越し 戸籍の本籍地を別の場所へ移すことです。住所の変更とは別です。">
+            <div class="text-blue-600 font-black text-lg mb-2">転籍（てんせき）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 本籍地の引っ越し</div>
+            <p class="text-xs text-slate-500">戸籍の本籍地を別の場所へ移すことです。住所の変更とは別です。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-500 transition-all" data-search="分籍 ぶんせき 新しい戸籍を作る 今の戸籍から分かれて、自分を筆頭者とする新しい戸籍を作ることです。">
+            <div class="text-blue-600 font-black text-lg mb-2">分籍（ぶんせき）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 新しい戸籍を作る</div>
+            <p class="text-xs text-slate-500">今の戸籍から分かれて、自分を筆頭者とする新しい戸籍を作ることです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-slate-500 transition-all" data-search="除籍 じょせき 戸籍から抜ける 死亡や婚姻などで、その戸籍から名前が除かれることです。">
+            <div class="text-slate-600 font-black text-lg mb-2">除籍（じょせき）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 戸籍から抜ける</div>
+            <p class="text-xs text-slate-500">死亡や婚姻などで、その戸籍から名前が除かれることです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-slate-500 transition-all" data-search="改製原戸籍 かいせいげんこせき 書き替え前の古い戸籍 制度変更で戸籍が作り替えられたときの、前の戸籍です。">
+            <div class="text-slate-600 font-black text-lg mb-2">改製原戸籍（かいせいげんこせき）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 書き替え前の古い戸籍</div>
+            <p class="text-xs text-slate-500">制度変更で戸籍が作り替えられたときの、前の戸籍です。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-rose-500 transition-all" data-search="養子縁組 ようしえんぐみ 養子になる手続き 血のつながりがなくても、法律上の親子関係を作ることです。">
+            <div class="text-rose-600 font-black text-lg mb-2">養子縁組（ようしえんぐみ）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 養子になる手続き</div>
+            <p class="text-xs text-slate-500">血のつながりがなくても、法律上の親子関係を作ることです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-rose-500 transition-all" data-search="認知 にんち 父親と認める 婚姻関係にない父母の子について、父親が自分の子と認めることです。">
+            <div class="text-rose-600 font-black text-lg mb-2">認知（にんち）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 父親と認める</div>
+            <p class="text-xs text-slate-500">婚姻関係にない父母の子について、父親が自分の子と認めることです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-rose-500 transition-all" data-search="準正 じゅんせい 嫡出子になる 父母の婚姻などにより、子が嫡出子の身分になることです。">
+            <div class="text-rose-600 font-black text-lg mb-2">準正（じゅんせい）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 嫡出子になる</div>
+            <p class="text-xs text-slate-500">父母の婚姻などにより、子が嫡出子の身分になることです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-rose-500 transition-all" data-search="嫡出子 ちゃくしゅつし 婚姻中の子 法律上の婚姻関係にある父母の間に生まれた子です。">
+            <div class="text-rose-600 font-black text-lg mb-2">嫡出子（ちゃくしゅつし）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 婚姻中の子</div>
+            <p class="text-xs text-slate-500">法律上の婚姻関係にある父母の間に生まれた子です。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brand-500 transition-all" data-search="入籍 にゅうせき 戸籍に入る 婚姻や養子縁組などで、別の戸籍に入ることです。">
+            <div class="text-brand-600 font-black text-lg mb-2">入籍（にゅうせき）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 戸籍に入る</div>
+            <p class="text-xs text-slate-500">婚姻や養子縁組などで、別の戸籍に入ることです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brand-500 transition-all" data-search="復籍 ふくせき 元の戸籍に戻る 離婚などで、結婚前の戸籍に戻ることです。">
+            <div class="text-brand-600 font-black text-lg mb-2">復籍（ふくせき）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 元の戸籍に戻る</div>
+            <p class="text-xs text-slate-500">離婚などで、結婚前の戸籍に戻ることです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-rose-500 transition-all" data-search="親権者 しんけんしゃ 子を守り育てる人 未成年の子について、世話や財産管理を行う人です。">
+            <div class="text-rose-600 font-black text-lg mb-2">親権者（しんけんしゃ）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 子を守り育てる人</div>
+            <p class="text-xs text-slate-500">未成年の子について、世話や財産管理を行う人です。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-slate-500 transition-all" data-search="失踪宣告 しっそうせんこく 亡くなったとみなす 長く行方不明の人を、法律上亡くなったものとして扱う制度です。">
+            <div class="text-slate-600 font-black text-lg mb-2">失踪宣告（しっそうせんこく）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 亡くなったとみなす</div>
+            <p class="text-xs text-slate-500">長く行方不明の人を、法律上亡くなったものとして扱う制度です。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-500 transition-all" data-search="相続人廃除 そうぞくにんはいじょ 相続させない 虐待など重大な理由があるとき、相続人の資格を失わせることです。">
+            <div class="text-amber-600 font-black text-lg mb-2">相続人廃除（そうぞくにんはいじょ）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 相続させない</div>
+            <p class="text-xs text-slate-500">虐待など重大な理由があるとき、相続人の資格を失わせることです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-500 transition-all" data-search="帰化 きか 日本国籍になる 外国籍の人が手続きを経て日本国籍を取得することです。">
+            <div class="text-blue-600 font-black text-lg mb-2">帰化（きか）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 日本国籍になる</div>
+            <p class="text-xs text-slate-500">外国籍の人が手続きを経て日本国籍を取得することです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-500 transition-all" data-search="本籍地 ほんせきち 戸籍のある場所 戸籍が置かれている場所です。住んでいる住所とは限りません。">
+            <div class="text-blue-600 font-black text-lg mb-2">本籍地（ほんせきち）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 戸籍のある場所</div>
+            <p class="text-xs text-slate-500">戸籍が置かれている場所です。住んでいる住所とは限りません。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brand-500 transition-all" data-search="謄本 とうほん 全部の写し 戸籍に載っている全員分の写しです。">
+            <div class="text-brand-600 font-black text-lg mb-2">謄本（とうほん）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 全部の写し</div>
+            <p class="text-xs text-slate-500">戸籍に載っている全員分の写しです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brand-500 transition-all" data-search="抄本 しょうほん 一部の写し 戸籍の中の特定の人だけの写しです。">
+            <div class="text-brand-600 font-black text-lg mb-2">抄本（しょうほん）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 一部の写し</div>
+            <p class="text-xs text-slate-500">戸籍の中の特定の人だけの写しです。</p>
+        </div>
+        <div class="term-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-500 transition-all" data-search="附票 ふひょう 住所の履歴 戸籍に付いて、住所の移り変わりを記録したものです。">
+            <div class="text-blue-600 font-black text-lg mb-2">附票（ふひょう）</div>
+            <div class="text-slate-900 font-bold mb-3">＝ 住所の履歴</div>
+            <p class="text-xs text-slate-500">戸籍に付いて、住所の移り変わりを記録したものです。</p>
+        </div>
     </div>
+    <p id="termEmpty" class="hidden text-center text-slate-500 mt-10">見つかりませんでした。別の言葉で試してみてください。</p>
 </section>
 <!-- ==========================================================
      次のページへ
@@ -135,5 +244,27 @@
     </nav>
     <p class="text-[9px] font-mono tracking-widest pt-6 uppercase">© 2026 戸籍解読マスター</p>
 </footer>
+
+<script>
+(function(){
+  var input=document.getElementById('termSearch');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.term-card'));
+  var count=document.getElementById('termCount');
+  var empty=document.getElementById('termEmpty');
+  function norm(t){return (t||'').toLowerCase().replace(/[\s　]/g,'');}
+  function update(){
+    var q=norm(input.value); var shown=0;
+    cards.forEach(function(card){
+      var hit=!q||norm(card.textContent+' '+(card.getAttribute('data-search')||'')).indexOf(q)!==-1;
+      card.classList.toggle('hidden',!hit);
+      if(hit)shown++;
+    });
+    count.textContent=shown+' / '+cards.length+' 語';
+    empty.classList.toggle('hidden',shown!==0);
+  }
+  input.addEventListener('input',update);
+  update();
+})();
+</script>
 </body>
 </html>
