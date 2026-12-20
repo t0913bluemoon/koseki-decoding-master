@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect x="8" y="8" width="496" height="496" rx="96" fill="#0f1e33"/>
+<g transform="translate(0,-26) scale(0.86) translate(42,0)"><g stroke="#10b981" stroke-width="12" fill="none">
+<path d="M256 150 v70 M256 220 H136 v60 M256 220 H376 v60 M136 340 v50 M376 340 v50"/></g>
+<circle cx="256" cy="116" r="42" fill="#ffffff"/>
+<circle cx="136" cy="314" r="34" fill="#ffffff"/><circle cx="376" cy="314" r="34" fill="#ffffff"/>
+<circle cx="136" cy="424" r="26" fill="#10b981"/><circle cx="376" cy="424" r="26" fill="#10b981"/></g>
+<text x="256" y="470" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-size="42" font-weight="700" fill="#ffffff" letter-spacing="2">戸籍解読マスター</text>
+</svg>
